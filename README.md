@@ -48,7 +48,7 @@ The plugin itself does not depend on Qt. Qt 6 Widgets and the Protobuf C++ runti
 | Protobuf field | Generated Qt widget |
 | --- | --- |
 | `string` | `QLineEdit` |
-| `string` with `widget: "textarea"` | `QPlainTextEdit` |
+| `string` with `@widget textarea` | `QPlainTextEdit` |
 | `bool` | `QCheckBox` |
 | `enum` | `QComboBox` |
 | `int32`, `uint32` | `QSpinBox` |
@@ -174,10 +174,10 @@ The form generated from `example/person.proto` running in the Qt 6 application:
 
 ## Annotations
 
-Use `@key value`. Multiple annotations may be written on a single comment line; values may contain spaces and end at the next `@key`.
+Use `@key value` (or `@key=value` / `@key: value`). Multiple annotations may be written on a single comment line; values are unquoted, may contain spaces, and end at the next `@key`.
 
 ```proto
-// @title Recipe editor @table_name recipes @list_columns name,temperature
+// @title Recipe editor @layout grid @columns 2 @table_name recipes @list_columns name,temperature
 message Recipe {
   // @label Name @group General @order 10
   string name = 1;
@@ -193,9 +193,13 @@ message Recipe {
 | Scope | Supported keys |
 | --- | --- |
 | Field | `label`, `unit`, `min`, `max`, `group`, `widget`, `tooltip`, `order`, `read_only`, `db_index` |
-| Message | `title`, `table_name`, `list_columns` |
+| Message | `title`, `layout`, `columns`, `table_name`, `list_columns` |
 
-`widget: "textarea"` is the currently supported widget override. `list_columns`, `table_name`, and `db_index` preserve metadata for downstream use; pbform currently generates forms, not database or table-view code.
+- `@widget textarea` is the currently supported widget override (rendered as `QPlainTextEdit`).
+- `@layout` controls how `@group` sections are arranged: `vertical` (default), `grid` (multi-column `QGridLayout`, defaulting to 2 columns if `@columns` is omitted), or `tabs` / `tab` (`QTabWidget`, one tab per group).
+- `@columns <N>` sets the column count (`N > 0`) for arranging `@group` sections in a `QGridLayout`.
+- `read_only` and `db_index` accept `true`, `1`, `yes`, or `on` (case-insensitive).
+- `list_columns`, `table_name`, and `db_index` preserve metadata for downstream use; pbform currently generates forms, not database or table-view code.
 
 ## Platform notes
 
@@ -243,8 +247,8 @@ To compile the generated application, install Qt 6, the Protobuf C++ development
 
 ## Current limitations
 
-- `repeated` and `map` fields, `oneof` fields, and `bytes` fields are rendered as unsupported placeholders.
-- Google well-known types and nested message declarations (for example, `Outer.Inner`) are not supported as form fields.
+- `map` and repeated message fields, `oneof` fields, and `bytes` fields are rendered as unsupported placeholders. Repeated scalar and enum fields use an editable list with add/remove controls.
+- Google well-known types are not supported as form fields.
 - Recursive message fields are not supported.
 - `int64` and `uint64` use `QDoubleSpinBox`, so values are precise only to approximately 9e15.
 - Database support to read/write to sqlite, postgres, mango db,...
@@ -258,9 +262,10 @@ To compile the generated application, install Qt 6, the Protobuf C++ development
 
 ### M2 – Type Coverage
 
-- [ ] `repeated` (table widget with add/remove)
+- [x] Repeated scalar and enum fields (editable list with add/remove)
 - [ ] `oneof` (selection + `QStackedWidget`)
-- [ ] `map`, `bytes`, nested types (`Outer.Inner`), exact 64-bit ints
+- [ ] `map`, `bytes`, exact 64-bit ints
+- [x] Nested message declarations (`Outer.Inner`)
 - [ ] Validation (min/max on load, required fields)
 
 ### M3 – Database
@@ -277,7 +282,6 @@ To compile the generated application, install Qt 6, the Protobuf C++ development
 - [x] Comment annotations (`@label`, `@min`, ...) without proto import
 - [x] High-level CMake API (`pbform_add_forms`) and `pbform-protoc` wrapper
 - [ ] Documentation website, demo video, licensing model (open-core?)
-- [ ] 5–10 user interviews with target audience (mechanical engineering / embedded)
 
 ## Help and issues
 

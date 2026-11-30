@@ -1,0 +1,11 @@
+
+syntax = "proto3";
+package demo;
+
+message ContactInfo {
+  // @label Email @group Contact @order 1
+  string email = 1;
+
+  // @label Phone @group Contact @order 2
+  string phone = 2;
+}

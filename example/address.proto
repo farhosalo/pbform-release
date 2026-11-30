@@ -1,0 +1,12 @@
+syntax = "proto3";
+package demo;
+message Address {
+  // @label Street @group Address
+  string street = 1;
+
+  // @label City @group Address
+  string city = 2;
+
+  // @label Postal code @group Address
+  string postal_code = 3;
+}
