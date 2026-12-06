@@ -30,4 +30,7 @@ message Person {
 
   // @label Lucky numbers @group Preferences @order 8
   repeated int32 lucky_numbers = 8;
+
+  // @label Social links @group Preferences @order 9
+  map<string, string> social_links = 9;
 }

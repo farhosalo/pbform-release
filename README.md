@@ -263,7 +263,9 @@ To compile the generated application, install Qt 6, the Protobuf C++ development
 
 - [x] Repeated scalar and enum fields (editable list with add/remove)
 - [ ] `oneof` (selection + `QStackedWidget`)
-- [ ] `map`, `bytes`, exact 64-bit ints
+- [x] `map`
+- [ ] `bytes`
+- [ ] exact 64-bit ints
 - [x] Nested message declarations (`Outer.Inner`)
 - [ ] Validation (min/max on load, required fields)
 
