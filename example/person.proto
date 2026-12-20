@@ -33,4 +33,16 @@ message Person {
 
   // @label Social links @group Preferences @order 9
   map<string, string> social_links = 9;
+
+  // @label Preferred contact @group Contact @order 7
+  oneof preferred_contact {
+    // @label Email address
+    string preferred_email = 10;
+
+    // @label Phone number
+    string preferred_phone = 11;
+
+    // @label Backup address
+    Address backup_address = 12;
+  }
 }

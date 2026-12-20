@@ -262,7 +262,7 @@ To compile the generated application, install Qt 6, the Protobuf C++ development
 ### M2 – Type Coverage
 
 - [x] Repeated scalar and enum fields (editable list with add/remove)
-- [ ] `oneof` (selection + `QStackedWidget`)
+- [X] `oneof` (selection + `QStackedWidget`)
 - [x] `map`
 - [ ] `bytes`
 - [ ] exact 64-bit ints
