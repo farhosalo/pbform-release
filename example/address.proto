@@ -1,12 +1,13 @@
 syntax = "proto3";
 package demo;
+// @type message
 message Address {
-  // @label Street @group Address
+  // @label Street @group Address @type string
   string street = 1;
 
-  // @label City @group Address
+  // @label City @group Address @type string
   string city = 2;
 
-  // @label Postal code @group Address
+  // @label Postal code @group Address @type string
   string postal_code = 3;
 }

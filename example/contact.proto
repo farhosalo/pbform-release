@@ -2,10 +2,11 @@
 syntax = "proto3";
 package demo;
 
+// @type message
 message ContactInfo {
-  // @label Email @group Contact @order 1
+  // @label Email @group Contact @order 1 @type string
   string email = 1;
 
-  // @label Phone @group Contact @order 2
+  // @label Phone @group Contact @order 2 @type string
   string phone = 2;
 }

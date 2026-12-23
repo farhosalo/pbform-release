@@ -53,7 +53,14 @@ The plugin itself does not depend on Qt. Qt 6 Widgets and the Protobuf C++ runti
 | `enum` | `QComboBox` |
 | `int32`, `uint32` | `QSpinBox` |
 | `int64`, `uint64`, `float`, `double` | `QDoubleSpinBox` |
-| supported top-level message | nested `<Message>Form` in a `QGroupBox` |
+| `bytes` | `QLineEdit` containing Base64 |
+| message field | nested `<Message>Form` in a `QGroupBox` |
+| recursive message field | button that opens the message form in a dialog |
+| Google well-known message | JSON editor |
+| repeated scalar or enum | editable list with add/remove controls |
+| repeated message | list with add/edit dialogs and a remove button |
+| `map` | key/value editor or list of message forms |
+| `oneof` | selector and a stacked editor |
 
 Labels, units, ranges, tooltips, ordering, grouping, and read-only state are supplied through comment annotations.
 
@@ -247,11 +254,14 @@ To compile the generated application, install Qt 6, the Protobuf C++ development
 
 ## Current limitations
 
-- `map` and repeated message fields, `oneof` fields, and `bytes` fields are rendered as unsupported placeholders. Repeated scalar and enum fields use an editable list with add/remove controls.
-- Google well-known types are not supported as form fields.
-- Recursive message fields are not supported.
-- `int64` and `uint64` use `QDoubleSpinBox`, so values are precise only to approximately 9e15.
-- Database support to read/write to sqlite, postgres, mango db,...
+The following features are not supported yet.
+
+- Exact 64-bit integer editing in spin boxes. `QDoubleSpinBox` has a default range limited to approximately 9e15 in magnitude. Large integers can lose precision.
+- Full-range `uint32` editing in spin boxes. `QSpinBox` is limited to the signed `int` range.
+- Separate presence controls for optional scalar fields. Reading the form back writes the widget value.
+- Automatic validation of required fields and reporting of invalid input. Numeric ranges constrain the widgets, and well-known types are edited as protobuf JSON.
+- Database storage, filtering, and sorting. `table_name`, `list_columns`, and `db_index` are metadata only.
+- Generated list views and QML forms. The generator produces Qt Widgets forms.
 
 ## Roadmap
 
@@ -264,7 +274,8 @@ To compile the generated application, install Qt 6, the Protobuf C++ development
 - [x] Repeated scalar and enum fields (editable list with add/remove)
 - [X] `oneof` (selection + `QStackedWidget`)
 - [x] `map`
-- [ ] `bytes`
+- [x] `bytes`
+- [x] Repeated messages, recursive messages, and well-known types
 - [ ] exact 64-bit ints
 - [x] Nested message declarations (`Outer.Inner`)
 - [ ] Validation (min/max on load, required fields)

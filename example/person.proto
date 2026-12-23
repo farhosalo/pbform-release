@@ -3,46 +3,75 @@ package demo;
 
 import "address.proto";
 import "contact.proto";
+import "google/protobuf/timestamp.proto";
 
-// @title Edit person @layout grid @columns 2 @table_name people @list_columns name,age,contact
+// @type recursive message
+message Node {
+  // @type string
+  string name = 1;
+  // @type recursive message
+  Node next = 2;
+  // @type repeated message
+  repeated Node children = 3;
+  // @type map
+  map<string, Node> branches = 4;
+}
+
+// @title Edit person @layout tabs @table_name people @list_columns name,age,contact @type message
 message Person {
 
-  // @label Name @group Personal details @order 1
+  // @label Name @group Personal details @order 1 @type string
   string name = 1;
 
-  // @label Age @unit years @min 0 @max 130 @group Personal details @order 2
+  // @label Age @unit years @min 0 @max 130 @group Personal details @order 2 @type int32
   int32 age = 2;
 
-  // @label Active @group Status @order 3
+  // @label Active @group Status @order 3 @type bool
   bool active = 4;
 
-  // @label Notes @widget textarea @group Status @order 4
+  // @label Notes @widget textarea @group Status @order 4 @type string
   string notes = 5;
 
-  // @label Contact information @group Contact @order 5
+  // @label Contact information @group Contact @order 5 @type message
   ContactInfo contact = 3;
 
-  // @label Mailing address @group Contact @order 6
+  // @label Mailing address @group Contact @order 6 @type message
   Address address = 6;
 
-  // @label Tags @group Preferences @order 7
+  // @label Tags @group Preferences @order 7 @type repeated string
   repeated string tags = 7;
 
-  // @label Lucky numbers @group Preferences @order 8
+  // @label Lucky numbers @group Preferences @order 8 @type repeated int32
   repeated int32 lucky_numbers = 8;
 
-  // @label Social links @group Preferences @order 9
+  // @label Social links @group Preferences @order 9 @type map
   map<string, string> social_links = 9;
 
-  // @label Preferred contact @group Contact @order 7
+  // @label Preferred contact @group Contact @order 7 @type oneof
   oneof preferred_contact {
-    // @label Email address
+    // @label Email address @type string
     string preferred_email = 10;
 
-    // @label Phone number
+    // @label Phone number @type string
     string preferred_phone = 11;
 
-    // @label Backup address
+    // @label Backup address @type message
     Address backup_address = 12;
   }
+
+  // @group Media @type repeated bytes
+  repeated bytes attachments = 14;
+  // @group Media @type map
+  map<string, bytes> documents = 15;
+
+  // @group History @type well-known message
+  google.protobuf.Timestamp created_at = 16;
+  // @group History @type repeated well-known message
+  repeated google.protobuf.Timestamp milestones = 17;
+  // @group History @type map
+  map<string, google.protobuf.Timestamp> visits = 18;
+  // @group History @type repeated message
+  repeated Address previous_addresses = 19;
+  // @group History @type message
+  Node family_tree = 20;
 }
