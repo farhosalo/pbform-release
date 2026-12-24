@@ -8,6 +8,10 @@ The source repository is private. Released binaries are free to use, including i
 
 The pbform plugin has been successfully tested on Mac with Protocol Buffers version 36.2.
 
+## Video
+
+Watch the [pbform explanation video](https://youtu.be/29UHEc314tI?si=ZTzBPn4hEB6SN7sf).
+
 ## Download
 
 Download the archive for your platform from the [latest release](https://github.com/farhosalo/pbform-release/releases/latest):
